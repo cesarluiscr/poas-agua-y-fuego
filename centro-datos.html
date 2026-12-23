@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <link rel="canonical" href="https://cesarluiscr.github.io/poas-agua-y-fuego/centro-datos.html">
     <link rel="alternate" hreflang="es" href="https://cesarluiscr.github.io/poas-agua-y-fuego/centro-datos.html">
@@ -68,6 +68,39 @@
         .obs-note a { color:#4FC3F7; text-decoration:none; } .obs-note a:hover { text-decoration:underline; }
 
         @media (max-width:560px){ .obs-grid{ grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); } }
+    
+        /* ── Modelo 3D del cantón ── */
+        .m3d-wrap {
+            background: linear-gradient(160deg, #0e1b30, #0a1322);
+            border: 1px solid rgba(79,195,247,.15);
+            border-radius: 16px;
+            padding: 1.4rem;
+            margin-bottom: 3rem;
+        }
+        .m3d-head {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem;
+        }
+        .m3d-title { color: #fff; font-size: 1.15rem; margin: 0 0 .35rem; }
+        .m3d-sub { color: rgba(255,255,255,.6); font-size: .9rem; line-height: 1.6; margin: 0; max-width: 60ch; }
+        .m3d-open {
+            flex-shrink: 0; background: rgba(79,195,247,.12); border: 1px solid rgba(79,195,247,.35);
+            color: #4FC3F7; font-weight: 700; font-size: .82rem; text-decoration: none;
+            padding: .5rem 1rem; border-radius: 999px; transition: background .2s;
+        }
+        .m3d-open:hover { background: rgba(79,195,247,.22); }
+        .m3d-frame {
+            position: relative; border-radius: 12px; overflow: hidden;
+            background: #070d18; border: 1px solid rgba(79,195,247,.1);
+            height: 78vh; min-height: 520px;
+        }
+        .m3d-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .m3d-note { color: rgba(255,255,255,.45); font-size: .8rem; line-height: 1.6; margin: .9rem 0 0; }
+        @media (max-width: 640px) {
+            .m3d-wrap { padding: 1rem; }
+            .m3d-frame { height: 65vh; min-height: 420px; }
+            .m3d-open { width: 100%; text-align: center; }
+        }
     </style>
 </head>
 <body>
@@ -147,6 +180,27 @@
 <section class="obs-main">
     <div class="obs-container">
         <a href="index.html" class="obs-back">← Volver al inicio</a>
+
+        <!-- ── MODELO 3D DEL CANTÓN ── -->
+        <div class="obs-section-label">Cantón de Poás en 3D</div>
+        <div class="m3d-wrap">
+            <div class="m3d-head">
+                <div>
+                    <h2 class="m3d-title">Modelo tridimensional del cantón</h2>
+                    <p class="m3d-sub">Relieve, distritos, uso del suelo, zonas de amenaza y rutas de evacuación sobre el terreno real. Arrastrá para girar, rueda para acercar.</p>
+                </div>
+                <a class="m3d-open" href="modelo3d/" target="_blank" rel="noopener">Pantalla completa ↗</a>
+            </div>
+            <div class="m3d-frame">
+                <iframe src="modelo3d/"
+                        title="Modelo 3D del cantón de Poás"
+                        allow="geolocation; fullscreen"
+                        allowfullscreen
+                        loading="lazy"></iframe>
+            </div>
+            <p class="m3d-note">Es un visor pesado (unos 33 MB): la primera carga puede tardar en conexiones lentas. «Ubicarme» pide permiso de ubicación y solo funciona sobre https.</p>
+        </div>
+
         <div class="obs-section-label">Poás en tiempo real</div>
 
         <div class="obs-grid">
