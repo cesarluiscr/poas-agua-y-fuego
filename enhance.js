@@ -457,3 +457,22 @@
     init();
   }
 })();
+
+/*
+ * Cierre del menu movil, centralizado.
+ * Antes cada enlace llevaba onclick="closeMobileNav()", repetido 606 veces en 38
+ * paginas; en 14 de ellas esa funcion ni siquiera existia, asi que el clic
+ * lanzaba un ReferenceError. Ademas los atributos de evento obligaban a
+ * permitir unsafe-inline en la CSP. Con delegacion no hace falta ninguno.
+ */
+(function () {
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("#mobileNavPanel a");
+    if (!a) return;
+    var panel = document.getElementById("mobileNav") || document.getElementById("mobileNavPanel");
+    var burger = document.querySelector(".hamburger, #hamburger");
+    if (panel) panel.classList.remove("open");
+    if (burger) burger.classList.remove("open");
+    document.body.style.overflow = "";
+  });
+})();

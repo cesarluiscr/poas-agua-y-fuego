@@ -2,9 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta property="og:type"         content="website">
     <meta property="og:site_name"     content="Poás Agua y Fuego">
@@ -340,30 +339,29 @@
             <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">×</button>
         </div>
         <div class="mobile-nav-links">
-            <a href="index-en.html" onclick="closeMobileNav()">🏠 Home</a>
-            <a href="centro-datos-en.html" onclick="closeMobileNav()">📊 Data Center</a>
-            <a href="patrimonio-hidrico-en.html" onclick="closeMobileNav()">💧 Water Heritage</a>
-            <a href="historia-canton-en.html" onclick="closeMobileNav()">📜 Canton History</a>
-            <a href="galeria-en.html" onclick="closeMobileNav()">📷 Gallery</a>
-            <a href="directorio-comercial-en.html" onclick="closeMobileNav()">🛍️ Tourist & Commercial Directory</a>
-            <a href="ruta-turistica-en.html" onclick="closeMobileNav()">🧭 Tourist Route</a>
-            <a href="ruta-gastronomica-en.html" onclick="closeMobileNav()">🍽️ Gastronomic Route</a>
-            <a href="bolsa-empleo-en.html" onclick="closeMobileNav()">💼 Job Board</a>
-            <a href="eventos-en.html" onclick="closeMobileNav()">📅 Events</a>
-            <a href="agricultura-en.html" onclick="closeMobileNav()">🌱 Agriculture</a>
-            <a href="ecologia-en.html" onclick="closeMobileNav()">🌿 Ecology</a>
-            <a href="plan-regulador-en.html" onclick="closeMobileNav()">🗺️ Zoning Plan</a>
-            <a href="seguridad-ciudadana-en.html" onclick="closeMobileNav()">🛡️ Public Safety</a>
-            <a href="index-en.html#contacto" onclick="closeMobileNav()">📬 Contact</a>
+            <a href="index-en.html">🏠 Home</a>
+            <a href="centro-datos-en.html">📊 Data Center</a>
+            <a href="patrimonio-hidrico-en.html">💧 Water Heritage</a>
+            <a href="historia-canton-en.html">📜 Canton History</a>
+            <a href="galeria-en.html">📷 Gallery</a>
+            <a href="directorio-comercial-en.html">🛍️ Tourist & Commercial Directory</a>
+            <a href="ruta-turistica-en.html">🧭 Tourist Route</a>
+            <a href="ruta-gastronomica-en.html">🍽️ Gastronomic Route</a>
+            <a href="bolsa-empleo-en.html">💼 Job Board</a>
+            <a href="eventos-en.html">📅 Events</a>
+            <a href="agricultura-en.html">🌱 Agriculture</a>
+            <a href="ecologia-en.html">🌿 Ecology</a>
+            <a href="plan-regulador-en.html">🗺️ Zoning Plan</a>
+            <a href="seguridad-ciudadana-en.html">🛡️ Public Safety</a>
+            <a href="index-en.html#contacto">📬 Contact</a>
         </div>
         <div class="mobile-nav-lang">
-            <a href="guerra-civil-poasena.html" onclick="closeMobileNav()">🇨🇷 Español</a>
-            <a href="guerra-civil-poasena-en.html" onclick="closeMobileNav()">🇺🇸 English</a>
+            <a href="guerra-civil-poasena.html">🇨🇷 Español</a>
+            <a href="guerra-civil-poasena-en.html">🇺🇸 English</a>
         </div>
         <div class="mobile-nav-footer">Poás Canton · Alajuela · Costa Rica</div>
     </div>
 </nav>
-</div>
 <div class="breadcrumb">
     <a href="index-en.html">🏠 Home</a>
     <span class="breadcrumb-sep">›</span>
@@ -635,33 +633,7 @@
 </div>
 
 <script src="security.js?v=3"></script>
-<script>
-    // ── Mobile Nav ──
-(function() {
-    const hamburger = document.getElementById('hamburger');
-    const mobileNav = document.getElementById('mobileNav');
-    function closeMobileNav() {
-        if (!hamburger || !mobileNav) return;
-        hamburger.classList.remove('open');
-        mobileNav.classList.remove('open');
-        document.body.style.overflow = '';
-    }
-    window.closeMobileNav = closeMobileNav;
-    if (hamburger && mobileNav) {
-        hamburger.addEventListener('click', () => {
-            const isOpen = hamburger.classList.toggle('open');
-            mobileNav.classList.toggle('open', isOpen);
-            document.body.style.overflow = isOpen ? 'hidden' : '';
-        });
-        mobileNav.addEventListener('click', (e) => {
-            if (!e.target.closest('#mobileNavPanel')) closeMobileNav();
-        });
-        const closeBtn = document.getElementById('mobileNavClose');
-        if (closeBtn) closeBtn.addEventListener('click', closeMobileNav);
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileNav(); });
-    }
-})();
-</script>
+<script src="js/pagina/guerra-civil-poasena-en-1.js"></script>
     <script src="enhance.js?v=5"></script>
 </body>
 </html>

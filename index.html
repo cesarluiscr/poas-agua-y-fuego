@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <link rel="canonical" href="https://cesarluiscr.github.io/poas-agua-y-fuego/index.html">
     <link rel="alternate" hreflang="es" href="https://cesarluiscr.github.io/poas-agua-y-fuego/index.html">
@@ -16,7 +16,6 @@
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap"
         rel="stylesheet">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
     <link rel="stylesheet" href="style.css?v=3">
@@ -731,21 +730,21 @@
                 <button class="mobile-nav-close" id="mobileNavClose" aria-label="Cerrar menú">×</button>
             </div>
             <div class="mobile-nav-links">
-            <a href="index.html" onclick="closeMobileNav()">🏠 Inicio</a>
-            <a href="centro-datos.html" onclick="closeMobileNav()">📊 Centro de Datos</a>
-            <a href="patrimonio-hidrico.html" onclick="closeMobileNav()">💧 Patrimonio Hídrico</a>
-            <a href="historia-canton.html" onclick="closeMobileNav()">📜 Historia del Cantón</a>
-            <a href="galeria.html" onclick="closeMobileNav()">📷 Galería</a>
-            <a href="directorio-comercial.html" onclick="closeMobileNav()">🛍️ Directorio Turístico y Comercial</a>
-            <a href="ruta-turistica.html" onclick="closeMobileNav()">🧭 Ruta Turística</a>
-            <a href="ruta-gastronomica.html" onclick="closeMobileNav()">🍽️ Ruta Gastronómica</a>
-            <a href="bolsa-empleo.html" onclick="closeMobileNav()">💼 Bolsa de Empleo</a>
-            <a href="eventos.html" onclick="closeMobileNav()">📅 Eventos</a>
-            <a href="agricultura.html" onclick="closeMobileNav()">🌱 Agricultura</a>
-            <a href="ecologia.html" onclick="closeMobileNav()">🌿 Ecología</a>
-            <a href="plan-regulador.html" onclick="closeMobileNav()">🗺️ Plan Regulador</a>
-            <a href="seguridad-ciudadana.html" onclick="closeMobileNav()">🛡️ Seguridad Ciudadana</a>
-            <a href="index.html#contacto" onclick="closeMobileNav()">📬 Contacto</a>
+            <a href="index.html">🏠 Inicio</a>
+            <a href="centro-datos.html">📊 Centro de Datos</a>
+            <a href="patrimonio-hidrico.html">💧 Patrimonio Hídrico</a>
+            <a href="historia-canton.html">📜 Historia del Cantón</a>
+            <a href="galeria.html">📷 Galería</a>
+            <a href="directorio-comercial.html">🛍️ Directorio Turístico y Comercial</a>
+            <a href="ruta-turistica.html">🧭 Ruta Turística</a>
+            <a href="ruta-gastronomica.html">🍽️ Ruta Gastronómica</a>
+            <a href="bolsa-empleo.html">💼 Bolsa de Empleo</a>
+            <a href="eventos.html">📅 Eventos</a>
+            <a href="agricultura.html">🌱 Agricultura</a>
+            <a href="ecologia.html">🌿 Ecología</a>
+            <a href="plan-regulador.html">🗺️ Plan Regulador</a>
+            <a href="seguridad-ciudadana.html">🛡️ Seguridad Ciudadana</a>
+            <a href="index.html#contacto">📬 Contacto</a>
         </div>
             <div class="mobile-nav-lang">
                 <a href="index.html" class="mobile-lang-btn mobile-lang-active">🇨🇷 Español</a>
@@ -1002,7 +1001,7 @@
     <!-- Lightbox Modal -->
     <div id="lightbox" class="lightbox">
         <span class="lightbox-close">&times;</span>
-        <img class="lightbox-content" id="lightbox-img">
+        <img class="lightbox-content" id="lightbox-img" alt="">
         <div id="lightbox-caption" class="lightbox-caption"></div>
     </div>
 
@@ -1252,161 +1251,11 @@
     <!-- Banner de anuncio (controlado por admin) -->
     <div id="site-anuncio-bar" style="display:none"></div>
 
-    <script>
-    function renderAnuncioBanner() {
-        const bar = document.getElementById('site-anuncio-bar');
-        const txt = localStorage.getItem('site_anuncio');
-        if (txt) {
-            const span = document.createElement('span');
-            span.textContent = txt;
-            const btn = document.createElement('button');
-            btn.textContent = '×';
-            btn.setAttribute('aria-label', 'Cerrar anuncio');
-            btn.style.cssText = 'background:none;border:none;color:inherit;font-size:1.2rem;cursor:pointer;margin-left:auto';
-            btn.onclick = () => bar.style.display = 'none';
-            bar.innerHTML = '';
-            bar.appendChild(span);
-            bar.appendChild(btn);
-            bar.style.display = 'flex';
-        } else {
-            bar.style.display = 'none';
-        }
-    }
-    document.addEventListener('DOMContentLoaded', renderAnuncioBanner);
-    </script>
+    <script src="js/pagina/index-1.js"></script>
     <!-- ── Leaflet JS ── -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-    <script>
-    (function removePreviewCards() {
-        const selectors = [
-            '#empleo', '#eventos', '#turismo', '.regulador-preview-section',
-            '.empleo-modern', '.eventos-modern', '.directorio-modern'
-        ];
-        selectors.forEach(selector => {
-            document.querySelectorAll(selector).forEach(el => el.remove());
-        });
-    })();
-
-    /* ════════════════════════════════════════════════
-       1. Nivel de Alerta Volcánica (actualizar manualmente)
-       Valores posibles: 'verde', 'amarillo', 'naranja', 'rojo'
-       ════════════════════════════════════════════════ */
-    const NIVEL_ALERTA_VOLCAN = 'amarillo';
-
-    (function initAlertaVolcan() {
-        const bar  = document.getElementById('volcan-alerta-bar');
-        const dot  = document.getElementById('alerta-dot');
-        const nivelEl = document.getElementById('alerta-nivel');
-        if (!bar) return;
-
-        const cfg = {
-            verde:    { label:'Verde',    desc:'Actividad normal. Acceso al Parque Nacional según horario SINAC.', dotColor:'#16a34a' },
-            amarillo: { label:'Amarillo', desc:'Actividad elevada. Siga indicaciones de OVSICORI y SINAC.',       dotColor:'#ca8a04' },
-            naranja:  { label:'Naranja',  desc:'Actividad significativa. Acceso restringido. Manténgase informado.', dotColor:'#ea580c' },
-            rojo:     { label:'Rojo',     desc:'Peligro inmediato. Siga instrucciones de las autoridades.',        dotColor:'#dc2626' }
-        };
-
-        const nivel = (NIVEL_ALERTA_VOLCAN || 'verde').toLowerCase();
-        const c = cfg[nivel] || cfg.verde;
-
-        bar.className = 'volcan-alerta-bar nivel-' + nivel;
-        if (dot) dot.style.background = c.dotColor;
-        if (nivelEl) nivelEl.textContent = c.label;
-        document.getElementById('alerta-texto').innerHTML =
-            '🌋 Volcán Poás — Nivel de Alerta: <strong>' + c.label + '</strong> · ' + c.desc;
-    })();
-
-    /* ════════════════════════════════════════════════
-       2. Clima en Tiempo Real — Open-Meteo (sin API key)
-       ════════════════════════════════════════════════ */
-    (function fetchClima() {
-        const url = 'https://api.open-meteo.com/v1/forecast' +
-            '?latitude=10.1&longitude=-84.23' +
-            '&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code' +
-            '&timezone=America%2FCosta_Rica';
-
-        const weatherDesc = {
-            0:'☀️ Despejado', 1:'🌤️ Mayormente despejado', 2:'⛅ Parcialmente nublado', 3:'☁️ Nublado',
-            45:'🌫️ Niebla', 48:'🌫️ Niebla con escarcha', 51:'🌦️ Llovizna ligera', 61:'🌧️ Lluvia ligera',
-            63:'🌧️ Lluvia moderada', 65:'🌧️ Lluvia intensa', 80:'🌦️ Aguacero', 81:'🌧️ Aguacero moderado',
-            95:'⛈️ Tormenta', 96:'⛈️ Tormenta con granizo'
-        };
-
-        fetch(url)
-            .then(r => r.json())
-            .then(data => {
-                const c = data.current;
-                const desc = weatherDesc[c.weather_code] || '🌡️ Variable';
-                document.getElementById('clima-temp').textContent   = c.temperature_2m + '°C';
-                document.getElementById('clima-hum').textContent    = c.relative_humidity_2m + '%';
-                document.getElementById('clima-lluvia').textContent = c.precipitation + ' mm';
-                document.getElementById('clima-viento').textContent = c.wind_speed_10m + ' km/h';
-                document.getElementById('clima-fuente').textContent =
-                    desc + ' · Actualizado: ' + new Date().toLocaleTimeString('es-CR', {hour:'2-digit',minute:'2-digit'}) + ' · Fuente: Open-Meteo';
-            })
-            .catch(() => {
-                document.getElementById('clima-fuente').textContent = 'No se pudo cargar la información meteorológica.';
-            });
-    })();
-
-    /* ════════════════════════════════════════════════
-       3. Mapa Leaflet del Cantón de Poás
-       ════════════════════════════════════════════════ */
-    (function initMapa() {
-        if (!document.getElementById('mapa-canton')) return;
-        if (typeof L === 'undefined') return;
-
-        const map = L.map('mapa-canton', {
-            center: [10.12, -84.23],
-            zoom: 12,
-            zoomControl: true,
-            scrollWheelZoom: false
-        });
-
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-            maxZoom: 18
-        }).addTo(map);
-
-        const puntos = [
-            { coords: [10.1995, -84.2270], icon: '🌋', titulo: 'Volcán Poás', desc: 'Parque Nacional Volcán Poás · 2,708 m.s.n.m.' },
-            { coords: [10.0968, -84.2289], icon: '🏛️', titulo: 'San Pedro de Poás', desc: 'Centro del cantón · Municipalidad de Poás' },
-            { coords: [10.1580, -84.2350], icon: '🌿', titulo: 'Fraijanes', desc: 'Distrito de Fraijanes · Zona agrícola y turística' },
-            { coords: [10.1100, -84.2700], icon: '🏘️', titulo: 'Sabana Redonda', desc: 'Distrito de Sabana Redonda' },
-            { coords: [10.1350, -84.2100], icon: '🏘️', titulo: 'Carrillos', desc: 'Distrito de Carrillos' },
-            { coords: [10.0750, -84.2550], icon: '🏘️', titulo: 'Güítite', desc: 'Distrito de Güítite' }
-        ];
-
-        puntos.forEach(p => {
-            const icon = L.divIcon({
-                html: '<div style="font-size:1.6rem;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5))">' + p.icon + '</div>',
-                className: '',
-                iconSize: [32, 32],
-                iconAnchor: [16, 16]
-            });
-            L.marker(p.coords, { icon })
-                .addTo(map)
-                .bindPopup('<strong>' + p.titulo + '</strong><br><span style="font-size:.85rem;color:#555">' + p.desc + '</span>');
-        });
-
-        /* Recalcular tamaño tras el render completo */
-        setTimeout(() => map.invalidateSize(), 300);
-
-        /* Re-renderizar si el mapa estaba oculto al iniciar (scroll lazy) */
-        const obs = new IntersectionObserver(entries => {
-            if (entries[0].isIntersecting) {
-                map.invalidateSize();
-                obs.disconnect();
-            }
-        }, { threshold: 0.1 });
-        obs.observe(document.getElementById('mapa-canton'));
-    })();
-
-    (function initChatComunitario() {
-        // Chat comunitario eliminado.
-    })();
-    </script>
+    <script src="js/pagina/index-2.js"></script>
 
     <script src="script.js?v=3"></script>
     <script src="security.js?v=2"></script>

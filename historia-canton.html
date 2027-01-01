@@ -2,9 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta property="og:type"         content="website">
     <meta property="og:site_name"     content="Poás Agua y Fuego">
@@ -336,21 +335,21 @@
         <button class="mobile-nav-close" id="mobileNavClose" aria-label="Cerrar menú">×</button>
     </div>
     <div class="mobile-nav-links">
-            <a href="index.html" onclick="closeMobileNav()">🏠 Inicio</a>
-            <a href="centro-datos.html" onclick="closeMobileNav()">📊 Centro de Datos</a>
-            <a href="patrimonio-hidrico.html" onclick="closeMobileNav()">💧 Patrimonio Hídrico</a>
-            <a href="historia-canton.html" onclick="closeMobileNav()">📜 Historia del Cantón</a>
-            <a href="galeria.html" onclick="closeMobileNav()">📷 Galería</a>
-            <a href="directorio-comercial.html" onclick="closeMobileNav()">🛍️ Directorio Turístico y Comercial</a>
-            <a href="ruta-turistica.html" onclick="closeMobileNav()">🧭 Ruta Turística</a>
-            <a href="ruta-gastronomica.html" onclick="closeMobileNav()">🍽️ Ruta Gastronómica</a>
-            <a href="bolsa-empleo.html" onclick="closeMobileNav()">💼 Bolsa de Empleo</a>
-            <a href="eventos.html" onclick="closeMobileNav()">📅 Eventos</a>
-            <a href="agricultura.html" onclick="closeMobileNav()">🌱 Agricultura</a>
-            <a href="ecologia.html" onclick="closeMobileNav()">🌿 Ecología</a>
-            <a href="plan-regulador.html" onclick="closeMobileNav()">🗺️ Plan Regulador</a>
-            <a href="seguridad-ciudadana.html" onclick="closeMobileNav()">🛡️ Seguridad Ciudadana</a>
-            <a href="index.html#contacto" onclick="closeMobileNav()">📬 Contacto</a>
+            <a href="index.html">🏠 Inicio</a>
+            <a href="centro-datos.html">📊 Centro de Datos</a>
+            <a href="patrimonio-hidrico.html">💧 Patrimonio Hídrico</a>
+            <a href="historia-canton.html">📜 Historia del Cantón</a>
+            <a href="galeria.html">📷 Galería</a>
+            <a href="directorio-comercial.html">🛍️ Directorio Turístico y Comercial</a>
+            <a href="ruta-turistica.html">🧭 Ruta Turística</a>
+            <a href="ruta-gastronomica.html">🍽️ Ruta Gastronómica</a>
+            <a href="bolsa-empleo.html">💼 Bolsa de Empleo</a>
+            <a href="eventos.html">📅 Eventos</a>
+            <a href="agricultura.html">🌱 Agricultura</a>
+            <a href="ecologia.html">🌿 Ecología</a>
+            <a href="plan-regulador.html">🗺️ Plan Regulador</a>
+            <a href="seguridad-ciudadana.html">🛡️ Seguridad Ciudadana</a>
+            <a href="index.html#contacto">📬 Contacto</a>
         </div>
     <div class="mobile-nav-lang">
         <a href="historia-canton.html" class="lang-btn active">🇨🇷 Español</a>
@@ -493,7 +492,7 @@
             <!-- TARJETA HISTÓRICA: GUERRA CIVIL -->
             <div style="max-width:680px;margin:0 auto">
                 <a href="guerra-civil-poasena.html" style="text-decoration:none;display:block">
-                    <div class="gc-article-card" onmouseover="this.classList.add('gc-hovered')" onmouseout="this.classList.remove('gc-hovered')">
+                    <div class="gc-article-card">
 
                         <!-- Sello de archivo -->
                         <div class="gc-stamp">ARCHIVO<br>HISTÓRICO</div>
@@ -697,6 +696,7 @@
                 top: 12px; bottom: 12px; left: 12px; right: 12px;
                 border-color: rgba(139,105,20,0.18);
             }
+            .gc-article-card:hover,
             .gc-article-card.gc-hovered {
                 transform: translateY(-5px) rotate(-0.3deg);
                 box-shadow:
@@ -1205,69 +1205,9 @@
     <p style="margin-top:0.4rem;font-size:0.72rem">Fuentes: Wikipedia, SINAC, Percy Rodríguez Argüello, Eliécer Murillo Esquivel</p>
 </footer>
 
-<script>
-    // Contador de caracteres
-    const textarea = document.getElementById('hs-historia');
-    const counter  = document.getElementById('hs-count');
-    if (textarea) {
-        textarea.addEventListener('input', function() {
-            const len = this.value.length;
-            counter.textContent = len;
-            counter.style.color = len > 1400 ? '#f97316' : 'rgba(255,255,255,0.35)';
-            if (len > 1500) this.value = this.value.substring(0, 1500);
-        });
-    }
-
-    // Envío por WhatsApp
-    document.getElementById('historiaForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const nombre    = document.getElementById('hs-nombre').value.trim();
-        const edad      = document.getElementById('hs-edad').value.trim();
-        const telefono  = document.getElementById('hs-telefono').value.trim();
-        const correo    = document.getElementById('hs-correo').value.trim();
-        const comunidad = document.getElementById('hs-comunidad').value;
-        const titulo    = document.getElementById('hs-titulo').value.trim();
-        const historia  = document.getElementById('hs-historia').value.trim();
-
-        if (!document.getElementById('hs-autorizo').checked) {
-            alert('Debe autorizar la publicación para continuar.'); return;
-        }
-
-        let msg = '📖 *HISTORIA DEL CANTÓN — Poás Agua y Fuego*\n\n';
-        msg += `👤 Nombre: ${nombre}\n`;
-        if (edad)      msg += `🎂 Edad: ${edad} años\n`;
-        msg += `📞 Teléfono: ${telefono}\n`;
-        if (correo)    msg += `✉️ Correo: ${correo}\n`;
-        if (comunidad) msg += `📍 Comunidad: ${comunidad}\n`;
-        msg += `\n📌 Título: ${titulo}\n`;
-        msg += `\n📝 Historia:\n${historia}`;
-
-        window.open('https://wa.me/50687058612?text=' + encodeURIComponent(msg), '_blank');
-    });
-</script>
+<script src="js/pagina/historia-canton-1.js"></script>
     <script src="security.js?v=2"></script>
-    <script>
-    (function(){
-        const hamburger = document.getElementById('hamburger');
-        const mobileNav = document.getElementById('mobileNav');
-        const mobileNavClose = document.getElementById('mobileNavClose');
-        window.closeMobileNav = function(){
-            if (!hamburger || !mobileNav) return;
-            hamburger.classList.remove('open');
-            mobileNav.classList.remove('open');
-        };
-        if (hamburger && mobileNav) {
-            hamburger.addEventListener('click', () => {
-                const isOpen = hamburger.classList.toggle('open');
-                mobileNav.classList.toggle('open', isOpen);
-            });
-            if (mobileNavClose) mobileNavClose.addEventListener('click', window.closeMobileNav);
-            mobileNav.addEventListener('click', e => {
-                if (!e.target.closest('#mobileNavPanel')) window.closeMobileNav();
-            });
-        }
-    })();
-    </script>
+    <script src="js/pagina/historia-canton-2.js"></script>
     <script src="enhance.js?v=5"></script>
 </body>
 </html>

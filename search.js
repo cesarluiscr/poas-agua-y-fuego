@@ -305,7 +305,10 @@
 
         const hamburger = navbar.querySelector('.hamburger');
         if (hamburger) {
-            navbar.insertBefore(btn, hamburger);
+            // El hamburger no siempre cuelga directo de .navbar: en varias paginas va
+            // dentro de .nav-container, y ahi navbar.insertBefore lanzaba NotFoundError
+            // y la pagina se quedaba sin boton de busqueda.
+            hamburger.parentNode.insertBefore(btn, hamburger);
         } else {
             navbar.appendChild(btn);
         }

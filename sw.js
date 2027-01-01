@@ -28,6 +28,9 @@ self.addEventListener('fetch', (event) => {
     // Solo mismo origen; lo demás (fuentes, unpkg, etc.) pasa directo.
     if (url.origin !== self.location.origin) return;
 
+    // El modelo 3D pesa unos 35 MB: cachearlo llenaria el almacenamiento del visitante.
+    if (url.pathname.includes("/modelo3d/")) return;
+
     // Navegaciones / documentos HTML: network-first.
     if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
         event.respondWith(

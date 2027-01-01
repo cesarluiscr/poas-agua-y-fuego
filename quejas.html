@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <link rel="canonical" href="https://cesarluiscr.github.io/poas-agua-y-fuego/quejas.html">
     <link rel="alternate" hreflang="es" href="https://cesarluiscr.github.io/poas-agua-y-fuego/quejas.html">
@@ -25,7 +25,6 @@
     <meta name="twitter:title"        content="Quejas y Denuncias | Poás Agua y Fuego">
     <meta name="twitter:description"  content="Reportá problemas e irregularidades en el cantón de Poás.">
     <meta name="twitter:image"        content="https://cesarluiscr.github.io/poas-agua-y-fuego/img/poas_og_v3.png">
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
     <link rel="stylesheet" href="style.css?v=3">
@@ -71,7 +70,7 @@
             <div class="hamburger" id="hamburger"><span></span><span></span><span></span><em class="hamburger-label">Menú</em></div>
         </div>
     </nav>
-    <div class="nav-overlay" id="navOverlay" onclick="closeMobileNav()"></div>
+    <div class="nav-overlay" id="navOverlay"></div>
 
     <!-- HERO -->
     <section class="secondary-hero" style="background: linear-gradient(135deg, #1A237E 0%, #283593 50%, #FFF200 100%);">
@@ -177,19 +176,7 @@
             </div>
         </div>
 
-        <script>
-            // Filtro de categorías
-            document.querySelectorAll('.qp-filter').forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    document.querySelectorAll('.qp-filter').forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    const cat = this.dataset.cat;
-                    document.querySelectorAll('.qp-card').forEach(function(card) {
-                        card.style.display = (cat === 'todas' || card.dataset.cat === cat) ? '' : 'none';
-                    });
-                });
-            });
-        </script>
+        <script src="js/pagina/quejas-1.js"></script>
 
         <style>
             /* ── Sección quejas publicadas ── */
@@ -375,66 +362,8 @@
     </footer>
 
     <script src="script.js?v=3"></script>
-    <script>
-        function sanitizarCampo(s, max) {
-            return s.replace(/<[^>]*>/g, '').replace(/[*_~`[\]]/g, '').trim().slice(0, max);
-        }
-        document.getElementById('quejasForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const nombre    = sanitizarCampo(document.getElementById('q-nombre').value.trim(), 100);
-            const contacto  = sanitizarCampo(document.getElementById('q-contacto').value.trim(), 100);
-            const tipo      = document.getElementById('q-tipo').value;
-            const ubicacion = sanitizarCampo(document.getElementById('q-ubicacion').value.trim(), 200);
-            const desc      = sanitizarCampo(document.getElementById('q-descripcion').value.trim(), 1000);
-
-            if (!desc) { alert('Por favor describa la situación a reportar.'); return; }
-
-            const tipoLabel = sanitizarCampo(document.getElementById('q-tipo').options[document.getElementById('q-tipo').selectedIndex].text, 80);
-
-            let msg = '📢 QUEJA — Cantón de Poás\n\n';
-            if (nombre)    msg += `Nombre: ${nombre}\n`;
-            if (contacto)  msg += `Contacto: ${contacto}\n`;
-            if (tipo)      msg += `Tipo: ${tipoLabel}\n`;
-            if (ubicacion) msg += `Ubicación: ${ubicacion}\n`;
-            msg += `\nDescripción:\n${desc}`;
-
-            // Registrar la queja en la hoja de cálculo (backend), sin bloquear el envío por WhatsApp
-            if (typeof APPS_SCRIPT_URL !== 'undefined' && !APPS_SCRIPT_URL.includes('TU_URL_AQUI')) {
-                fetch(APPS_SCRIPT_URL, {
-                    method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
-                    body: JSON.stringify({
-                        tipo: 'queja',
-                        categoria: tipoLabel,
-                        descripcion: desc + (ubicacion ? '\nUbicación: ' + ubicacion : ''),
-                        nombre: nombre,
-                        contacto: contacto
-                    })
-                }).catch(function () {});
-            }
-
-            const encoded = encodeURIComponent(msg);
-            window.open(`https://wa.me/50687058612?text=${encoded}`, '_blank');
-        });
-    </script>
-    <script>
-        /* ── Hamburger mobile nav ── */
-        (function() {
-            var hamburger = document.getElementById('hamburger');
-            var navLinks   = document.getElementById('navLinks');
-            var navOverlay = document.getElementById('navOverlay');
-            if (!hamburger) return;
-            hamburger.addEventListener('click', function() {
-                hamburger.classList.toggle('open');
-                navLinks.classList.toggle('mobile-visible');
-                if (navOverlay) navOverlay.classList.toggle('visible');
-            });
-            window.closeMobileNav = function() {
-                hamburger.classList.remove('open');
-                navLinks.classList.remove('mobile-visible');
-                if (navOverlay) navOverlay.classList.remove('visible');
-            };
-        })();
-    </script>
+    <script src="js/pagina/quejas-2.js"></script>
+    <script src="js/pagina/quejas-3.js"></script>
     <script src="security.js?v=2"></script>
 <script src="search.js"></script>
     <script src="enhance.js?v=5"></script>

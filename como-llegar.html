@@ -2,9 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <link rel="canonical" href="https://cesarluiscr.github.io/poas-agua-y-fuego/como-llegar.html">
@@ -426,25 +425,25 @@
                 <button class="mobile-nav-close" id="mobileNavClose" aria-label="Cerrar menú">×</button>
             </div>
             <div class="mobile-nav-links">
-            <a href="index.html" onclick="closeMobileNav()">🏠 Inicio</a>
-            <a href="centro-datos.html" onclick="closeMobileNav()">📊 Centro de Datos</a>
-            <a href="patrimonio-hidrico.html" onclick="closeMobileNav()">💧 Patrimonio Hídrico</a>
-            <a href="historia-canton.html" onclick="closeMobileNav()">📜 Historia del Cantón</a>
-            <a href="galeria.html" onclick="closeMobileNav()">📷 Galería</a>
-            <a href="directorio-comercial.html" onclick="closeMobileNav()">🛍️ Directorio Turístico y Comercial</a>
-            <a href="ruta-turistica.html" onclick="closeMobileNav()">🧭 Ruta Turística</a>
-            <a href="ruta-gastronomica.html" onclick="closeMobileNav()">🍽️ Ruta Gastronómica</a>
-            <a href="bolsa-empleo.html" onclick="closeMobileNav()">💼 Bolsa de Empleo</a>
-            <a href="eventos.html" onclick="closeMobileNav()">📅 Eventos</a>
-            <a href="agricultura.html" onclick="closeMobileNav()">🌱 Agricultura</a>
-            <a href="ecologia.html" onclick="closeMobileNav()">🌿 Ecología</a>
-            <a href="plan-regulador.html" onclick="closeMobileNav()">🗺️ Plan Regulador</a>
-            <a href="seguridad-ciudadana.html" onclick="closeMobileNav()">🛡️ Seguridad Ciudadana</a>
-            <a href="index.html#contacto" onclick="closeMobileNav()">📬 Contacto</a>
+            <a href="index.html">🏠 Inicio</a>
+            <a href="centro-datos.html">📊 Centro de Datos</a>
+            <a href="patrimonio-hidrico.html">💧 Patrimonio Hídrico</a>
+            <a href="historia-canton.html">📜 Historia del Cantón</a>
+            <a href="galeria.html">📷 Galería</a>
+            <a href="directorio-comercial.html">🛍️ Directorio Turístico y Comercial</a>
+            <a href="ruta-turistica.html">🧭 Ruta Turística</a>
+            <a href="ruta-gastronomica.html">🍽️ Ruta Gastronómica</a>
+            <a href="bolsa-empleo.html">💼 Bolsa de Empleo</a>
+            <a href="eventos.html">📅 Eventos</a>
+            <a href="agricultura.html">🌱 Agricultura</a>
+            <a href="ecologia.html">🌿 Ecología</a>
+            <a href="plan-regulador.html">🗺️ Plan Regulador</a>
+            <a href="seguridad-ciudadana.html">🛡️ Seguridad Ciudadana</a>
+            <a href="index.html#contacto">📬 Contacto</a>
         </div>
             <div class="mobile-nav-lang">
-                <a href="como-llegar.html" onclick="closeMobileNav()">🇨🇷 Español</a>
-                <a href="index-en.html" onclick="closeMobileNav()">🇺🇸 English</a>
+                <a href="como-llegar.html">🇨🇷 Español</a>
+                <a href="index-en.html">🇺🇸 English</a>
             </div>
             <div class="mobile-nav-footer">Cantón de Poás · Alajuela · Costa Rica</div>
         </div>
@@ -605,64 +604,7 @@
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-    <script>
-        // Coordenadas clave
-        const poasVolcan  = [10.1995, -84.2270];  // Volcán Poás cima
-        const lagunaBotos = [10.2020, -84.2310];  // Laguna Botos
-        const sanPedro    = [10.0968, -84.2289];  // San Pedro de Poás
-        const fraijanes   = [10.1600, -84.2350];  // Fraijanes
-        const poasito     = [10.1800, -84.2200];  // Poasito
-        const varablanca  = [10.2100, -84.1800];  // Varablanca
-
-        // Crear mapa centrado en el cantón
-        const map = L.map('mapa', {
-            center: [10.15, -84.23],
-            zoom: 12,
-            zoomControl: true,
-            scrollWheelZoom: false
-        });
-
-        // Tiles OpenStreetMap
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-            maxZoom: 18
-        }).addTo(map);
-
-        // Función para crear iconos personalizados
-        function crearIcono(emoji, color) {
-            return L.divIcon({
-                className: '',
-                html: `<div style="background:${color};border:3px solid #fff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,0.4)">${emoji}</div>`,
-                iconSize: [36, 36],
-                iconAnchor: [18, 18]
-            });
-        }
-
-        // Marcadores
-        L.marker(poasVolcan, { icon: crearIcono('🌋', '#dc2626') })
-            .addTo(map)
-            .bindPopup('<strong>Volcán Poás</strong><br>2,708 m.s.n.m.<br>Parque Nacional · SINAC');
-
-        L.marker(lagunaBotos, { icon: crearIcono('💧', '#2563eb') })
-            .addTo(map)
-            .bindPopup('<strong>Laguna Botos</strong><br>Cráter extinto<br>Ecosistema único');
-
-        L.marker(sanPedro, { icon: crearIcono('🏛️', '#C8952A') })
-            .addTo(map)
-            .bindPopup('<strong>San Pedro de Poás</strong><br>Cabecera cantonal<br>Biblioteca Pública · Parque Central');
-
-        L.marker(fraijanes, { icon: crearIcono('🍓', '#16a34a') })
-            .addTo(map)
-            .bindPopup('<strong>Fraijanes</strong><br>Ruta Gastronómica<br>Laguna de Fraijanes');
-
-        L.marker(poasito, { icon: crearIcono('🏘️', '#7c3aed') })
-            .addTo(map)
-            .bindPopup('<strong>Poasito</strong><br>Comunidad de altura<br>Acceso principal al volcán');
-
-        L.marker(varablanca, { icon: crearIcono('🌿', '#0891b2') })
-            .addTo(map)
-            .bindPopup('<strong>Varablanca</strong><br>Ruta desde Sarapiquí<br>Vistas panorámicas');
-    </script>
+    <script src="js/pagina/como-llegar-1.js"></script>
 
     <script src="security.js?v=2"></script>
     <script src="enhance.js?v=5"></script>

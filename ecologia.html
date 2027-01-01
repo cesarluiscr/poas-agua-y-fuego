@@ -2,9 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://api.climateclock.world https://climateclock.world https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://api.climateclock.world https://climateclock.world https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://api.climateclock.world https://climateclock.world https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://api.climateclock.world https://climateclock.world https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.climateclock.world https://climateclock.world https://script.google.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://api.climateclock.world https://climateclock.world https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://api.climateclock.world https://climateclock.world https://fonts.gstatic.com https://unpkg.com https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' blob:; connect-src 'self' https://api.climateclock.world https://climateclock.world https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org; worker-src blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://script.google.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta property="og:type"         content="website">
     <meta property="og:site_name"    content="Poás Agua y Fuego">
@@ -738,30 +737,29 @@
             <button class="mobile-nav-close" id="mobileNavClose" aria-label="Cerrar menú">×</button>
         </div>
         <div class="mobile-nav-links">
-            <a href="index.html" onclick="closeMobileNav()">🏠 Inicio</a>
-            <a href="centro-datos.html" onclick="closeMobileNav()">📊 Centro de Datos</a>
-            <a href="patrimonio-hidrico.html" onclick="closeMobileNav()">💧 Patrimonio Hídrico</a>
-            <a href="historia-canton.html" onclick="closeMobileNav()">📜 Historia del Cantón</a>
-            <a href="galeria.html" onclick="closeMobileNav()">📷 Galería</a>
-            <a href="directorio-comercial.html" onclick="closeMobileNav()">🛍️ Directorio Turístico y Comercial</a>
-            <a href="ruta-turistica.html" onclick="closeMobileNav()">🧭 Ruta Turística</a>
-            <a href="ruta-gastronomica.html" onclick="closeMobileNav()">🍽️ Ruta Gastronómica</a>
-            <a href="bolsa-empleo.html" onclick="closeMobileNav()">💼 Bolsa de Empleo</a>
-            <a href="eventos.html" onclick="closeMobileNav()">📅 Eventos</a>
-            <a href="agricultura.html" onclick="closeMobileNav()">🌱 Agricultura</a>
-            <a href="ecologia.html" onclick="closeMobileNav()">🌿 Ecología</a>
-            <a href="plan-regulador.html" onclick="closeMobileNav()">🗺️ Plan Regulador</a>
-            <a href="seguridad-ciudadana.html" onclick="closeMobileNav()">🛡️ Seguridad Ciudadana</a>
-            <a href="index.html#contacto" onclick="closeMobileNav()">📬 Contacto</a>
+            <a href="index.html">🏠 Inicio</a>
+            <a href="centro-datos.html">📊 Centro de Datos</a>
+            <a href="patrimonio-hidrico.html">💧 Patrimonio Hídrico</a>
+            <a href="historia-canton.html">📜 Historia del Cantón</a>
+            <a href="galeria.html">📷 Galería</a>
+            <a href="directorio-comercial.html">🛍️ Directorio Turístico y Comercial</a>
+            <a href="ruta-turistica.html">🧭 Ruta Turística</a>
+            <a href="ruta-gastronomica.html">🍽️ Ruta Gastronómica</a>
+            <a href="bolsa-empleo.html">💼 Bolsa de Empleo</a>
+            <a href="eventos.html">📅 Eventos</a>
+            <a href="agricultura.html">🌱 Agricultura</a>
+            <a href="ecologia.html">🌿 Ecología</a>
+            <a href="plan-regulador.html">🗺️ Plan Regulador</a>
+            <a href="seguridad-ciudadana.html">🛡️ Seguridad Ciudadana</a>
+            <a href="index.html#contacto">📬 Contacto</a>
         </div>
         <div class="mobile-nav-lang">
-            <a href="ecologia.html" onclick="closeMobileNav()">🇨🇷 Español</a>
-            <a href="ecologia-en.html" onclick="closeMobileNav()">🇺🇸 English</a>
+            <a href="ecologia.html">🇨🇷 Español</a>
+            <a href="ecologia-en.html">🇺🇸 English</a>
         </div>
         <div class="mobile-nav-footer">Cantón de Poás · Alajuela · Costa Rica</div>
     </div>
 </nav>
-    </div>
 
     <!-- ── HERO ── -->
     <section class="ec-hero">
@@ -1189,33 +1187,7 @@
     </footer>
 
     <script src="security.js?v=2"></script>
-    <script>
-        // ── Mobile Nav ──
-(function() {
-    const hamburger = document.getElementById('hamburger');
-    const mobileNav = document.getElementById('mobileNav');
-    function closeMobileNav() {
-        if (!hamburger || !mobileNav) return;
-        hamburger.classList.remove('open');
-        mobileNav.classList.remove('open');
-        document.body.style.overflow = '';
-    }
-    window.closeMobileNav = closeMobileNav;
-    if (hamburger && mobileNav) {
-        hamburger.addEventListener('click', () => {
-            const isOpen = hamburger.classList.toggle('open');
-            mobileNav.classList.toggle('open', isOpen);
-            document.body.style.overflow = isOpen ? 'hidden' : '';
-        });
-        mobileNav.addEventListener('click', (e) => {
-            if (!e.target.closest('#mobileNavPanel')) closeMobileNav();
-        });
-        const closeBtn = document.getElementById('mobileNavClose');
-        if (closeBtn) closeBtn.addEventListener('click', closeMobileNav);
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileNav(); });
-    }
-})();
-    </script>
+    <script src="js/pagina/ecologia-1.js"></script>
     <script src="enhance.js?v=5"></script>
     <!-- Widget oficial del Climate Clock (climateclock.net) -->
     <script src="https://api.climateclock.world/assets/widget-v2.js"></script>
